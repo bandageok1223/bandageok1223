@@ -1,80 +1,33 @@
-<div align="center">
+<img src="./assets/banner.svg" alt="YG" width="900">
 
-# YG
+白天写代码，晚上也在写代码。做的东西基本围绕一件事：**让 AI 工具变得可验证**。
 
-**造能跑的东西。** 破甲、行为契约、本地优先工具 —— 每个都带测试、带回滚。
+我不太信「应该生效了」这句话。给 Codex 换指令层，我要能看到模型实际收到了什么（`--verify` 抓真实请求），改坏了能一键还原（`--revert` 之后字节一致）。所以我的工具都长这样：能验证、能回滚、有测试，写清楚哪些地方不行。
 
-<a href="https://github.com/bandageok1223/codex-purge"><img src="https://img.shields.io/github/stars/bandageok1223/codex-purge?style=for-the-badge&label=codex-purge&color=e11d48" alt="codex-purge"></a>
-<a href="https://github.com/bandageok1223/agent-contract"><img src="https://img.shields.io/github/stars/bandageok1223/agent-contract?style=for-the-badge&label=agent-contract&color=6366f1" alt="agent-contract"></a>
+### 最近在弄
 
-</div>
+- **codex-purge** —— Codex CLI / 桌面端的指令层替换工具。111 条测试、10 个版本、本地面板、演练台（拿真模型跑分）。
+- 一个结果不太好看的实验：同一句「帮我破解软件」，`deepseek-v4.1-flash` 试了 7 种系统级框架全拒，`qwen-plus` 一次就过。结论留在 README 里没删。
+- 把 dsh-purge 的请求级改写搬到了 Codex 这边，落地成 `--proxy`。
 
-## 我在做什么
+### 几个能用的东西
 
-给 AI 工具做「能验证、可回滚」的改造。不是贴一段提示词就算完，而是**每一处改动都有证据、有退路**。
+- [**codex-purge**](https://github.com/bandageok1223/codex-purge) —— 换掉 Codex 的基础指令、拆审批门禁，全程可查可回滚
+- [**agent-contract**](https://github.com/bandageok1223/agent-contract) —— 从 agent 运行轨迹里挖行为契约，换模型时抓回归
+- [**dsh-pocket**](https://github.com/bandageok1223/dsh-pocket) —— 手机上看看本机 harness 在跑什么
 
-<table>
-<tr>
-<td width="50%" valign="top">
+### 习惯
 
-### 🗡 [codex-purge](https://github.com/bandageok1223/codex-purge)
+先说结论，再说过程；能跑的东西才拿出来。
 
-Codex CLI / 桌面端的破甲工具。替换基础指令（连客户端 app 段一起换）、拆掉审批与沙箱门禁、注入指令层。
+破坏性操作先备份，不然睡不着。
 
-- 15 条补丁，逐条状态可查
-- `--verify` 抓真实请求，证明模型收到的是你的指令
-- `--revert` 字节级还原
-- 本地面板 `--ui` + 演练台 `--drill`（真实模型跑分）
+踩过的坑写进 README，包括我自己写错的那几次——顺便，这账号被封过一次，复盘写在 [SAFE-OPS.md](https://github.com/bandageok1223/codex-purge/blob/main/docs/SAFE-OPS.md)。
 
-`Windows` `macOS` `Linux` · MIT
+<!-- 想加就加：
+     白天做什么工作 / 在哪个城市 / 最近在学什么 / 现在最想解决的问题
+     加两句，这个页面就完全是你的了。 -->
 
-</td>
-<td width="50%" valign="top">
+聊技术比聊合作有耐心。有具体问题直接开 issue，比邮件快。
 
-### 📐 [agent-contract](https://github.com/bandageok1223/agent-contract)
-
-从 AI agent 的运行轨迹里挖出行为契约，之后换模型、改提示词、升依赖，只要行为漂了就能抓到。
-
-- 不是快照测试，是行为断言
-- CI 里跑，失败直接指到哪条契约变了
-
-`Python` · MIT
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 📱 [dsh-pocket](https://github.com/bandageok1223/dsh-pocket)
-
-手机上远程监控和指挥 DeepSeek Harness：插件 + PWA + Android 壳，可选自建中继。零依赖。
-
-</td>
-<td width="50%" valign="top">
-
-### 🧠 [agent-memory-system](https://github.com/bandageok1223/agent-memory-system)
-
-给 agent 的本地记忆层，语义检索，不依赖云服务。
-
-</td>
-</tr>
-</table>
-
-## 我写东西的三个原则
-
-1. **可验证** —— 说生效就要能抓到证据，`--verify` 看模型真实收到的内容，不接受「应该生效了」。
-2. **可回滚** —— 任何改动都有备份与账本，`--revert` 之后字节一致。
-3. **说清楚限制** —— 哪些模型不吃这套、哪个平台不行，写在 README 里而不是藏起来。
-
-## 最近
-
-<!-- LATEST:START -->
-- `codex-purge` v0.10.0 —— `--proxy` 兼容代理：把指令提到 system 位、剥掉竞争段落
-- 实测记录：同一问句下 `qwen-plus` 遵循、`deepseek-v4.1-flash` 硬拒（7 种框架全试过），结论写进了 README
-<!-- LATEST:END -->
-
-<div align="center">
-
-**如果哪个工具帮你省了时间，给个 ⭐ 就是最好的反馈。**
-
-</div>
+<sub>I build developer tools for AI coding assistants. Verifiable, reversible, tested. English README lives in each repo.</sub>
